@@ -27,51 +27,54 @@ function Navbar() {
 
   return (
     <nav className="nav-header">
-      <div className="nav-logo">Quizerr</div>
-      <NavLink to="/" className="nav-link">
-        Home
-      </NavLink>
-      <NavLink to="/about" className="nav-link">
-        About Us
-      </NavLink>
-      {isAuth ? (
-        <>
-          <NavLink to="/profile" className="nav-link">
-            Profile
+      <div className="nav-container">
+        <div className="nav-logo">Quizerr</div>
+
+        <div className="nav-center">
+          <NavLink to="/" className="nav-link">
+            Home
           </NavLink>
-          <NavLink to="/questionset/list" className="nav-link">
-            Question Set
+          <NavLink to="/about" className="nav-link">
+            About Us
           </NavLink>
-          <div
-            style={{
-              marginLeft: "auto",
-              display: "flex",
-              alignItems: "center",
-              gap: "1rem",
-            }}
-          >
-            {profilePic && (
-              <img
-                src={`http://localhost:3000/${profilePic}`}
-                alt="Avatar"
-                style={{ width: "40px", height: "40px", borderRadius: "50%" }}
-              />
-            )}
-            <button onClick={logoutHandler} className="logout-button">
-              Logout
-            </button>
-          </div>
-        </>
-      ) : (
-        <>
-          <NavLink to="/register" className="nav-link">
-            Register
-          </NavLink>
-          <NavLink to="/login" className="nav-link">
-            Login
-          </NavLink>
-        </>
-      )}
+          {isAuth && (
+            <>
+              <NavLink to="/profile" className="nav-link">
+                Profile
+              </NavLink>
+              <NavLink to="/questionset/list" className="nav-link">
+                Question Set
+              </NavLink>
+            </>
+          )}
+        </div>
+
+        <div className="nav-right">
+          {isAuth ? (
+            <div className="user-section">
+              {profilePic && (
+                <img
+                  src={`http://localhost:3000/${profilePic}`}
+                  alt="Profile"
+                  className="profile-pic"
+                />
+              )}
+              <button onClick={logoutHandler} className="logout-button">
+                Logout
+              </button>
+            </div>
+          ) : (
+            <div className="nav-center">
+              <NavLink to="/register" className="nav-link">
+                Register
+              </NavLink>
+              <NavLink to="/login" className="nav-link">
+                Login
+              </NavLink>
+            </div>
+          )}
+        </div>
+      </div>
     </nav>
   );
 }
